@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Rafi | Lead Android Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090D16',
+                        slateCard: '#111827',
+                        android: '#3DDC84',
+                        kotlin: '#7F52FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle engineering grid background */
+        .bg-grid-dark {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .bg-grid-light {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 bg-grid-light dark:bg-grid-dark font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 font-medium text-sm shadow-xl border border-slate-700 dark:border-emerald-400">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-obsidian/80 glass-card">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
+                    MR
+                </div>
+                <span class="font-bold tracking-tight text-slate-900 dark:text-white">Mohammad Rafi</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#impact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Impact</a>
+                <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Tech Stack</a>
+                <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#achievements" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Recognition</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 font-semibold text-sm hover:opacity-90 transition-opacity shadow-sm">
+                    <span>Get in Touch</span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian px-4 py-4 space-y-3">
+            <a href="#impact" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-300">Impact Metrics</a>
+            <a href="#skills" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-300">Tech Stack</a>
+            <a href="#experience" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-300">Experience</a>
+            <a href="#projects" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-300">Projects</a>
+            <a href="#achievements" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-300">Achievements & Education</a>
+            <a href="#contact" class="block py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- 1. HERO SECTION -->
+        <section class="pt-14 pb-12 md:pt-24 md:pb-20 relative">
+            <!-- Ambient Glow -->
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[260px] bg-gradient-to-r from-emerald-500/15 via-indigo-500/15 to-purple-500/15 blur-3xl -z-10 rounded-full pointer-events-none"></div>
+
+            <div class="max-w-4xl">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Gurgaon, India • Open to Senior / Lead Android Opportunities</span>
+                </div>
+
+                <!-- Name & Title -->
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                    Mohammad Rafi
+                </h1>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 bg-clip-text text-transparent">
+                    Lead Android Engineer
+                </h2>
+
+                <!-- Subtitle / Tagline -->
+                <p class="mt-4 font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400 tracking-wide">
+                    Android <span class="text-emerald-500">•</span> Kotlin <span class="text-emerald-500">•</span> Jetpack Compose <span class="text-emerald-500">•</span> Android TV <span class="text-emerald-500">•</span> Server-Driven UI <span class="text-emerald-500">•</span> App Security
+                </p>
+
+                <!-- Brief Bio -->
+                <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                    6+ years architecting high-performance mobile &amp; Android TV platforms, optimizing constrained hardware, and leading end-to-end App Security &amp; DRM pods.
+                </p>
+
+                <!-- Primary CTAs -->
+                <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                    <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>View Projects</span>
+                    </a>
+
+                    <button onclick="copyContactCard()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-indigo-500"></i>
+                        <span>Copy Contact Info</span>
+                    </button>
+
+                    <a href="https://www.linkedin.com/in/mohammad-rafi-237080203" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 text-sm font-medium transition-colors">
+                        <i data-lucide="linkedin" class="w-4 h-4 text-sky-500"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <a href="https://github.com/mdrafi786" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 text-sm font-medium transition-colors">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <!-- Direct Contact Strip -->
+                <div class="mt-7 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-mono">
+                    <button onclick="copyText('rafi141298@gmail.com', 'Email copied: rafi141298@gmail.com')" class="inline-flex items-center gap-2 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-500"></i>
+                        <span>rafi141298@gmail.com</span>
+                    </button>
+                    <button onclick="copyText('+91-7986356368', 'Phone copied: +91-7986356368')" class="inline-flex items-center gap-2 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4 text-indigo-500"></i>
+                        <span>+91-7986356368</span>
+                    </button>
+                    <span class="inline-flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-rose-500"></i>
+                        <span>Gurgaon, India</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KEY IMPACT METRICS HIGHLIGHT BAR -->
+        <section id="impact" class="py-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Metric 1 -->
+                <div class="p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 glass-card shadow-sm transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">60s → 46s</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-400 transition-colors">23% Faster</div>
+                    <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">Cold Boot Reduction</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">On 2GB RAM Android TV STBs</p>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 glass-card shadow-sm transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-xl bg-indigo-500/10 text-indigo-500">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold">20% → 2%</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">90% Drop</div>
+                    <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">Scrolling Jank Reduction</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">On Android TV Catalog feeds</p>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 hover:border-teal-500/50 glass-card shadow-sm transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-xl bg-teal-500/10 text-teal-500">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold">Production SLA</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-teal-400 transition-colors">99.9%</div>
+                    <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">Crash-Free Sessions</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Across high-scale consumer releases</p>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 glass-card shadow-sm transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-xl bg-purple-500/10 text-purple-500">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">2020 – Present</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors">6+ Years</div>
+                    <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">Production Engineering</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Mobile &amp; Android TV ecosystems</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CORE EXPERTISE & INTERACTIVE TECH STACK FILTER -->
+        <section id="skills" class="py-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Technical Arsenal</span>
+                    <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Core Expertise &amp; Tech Stack</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                    Filter by domain to explore the frameworks, security tooling, and agentic AI workflows used in production.
+                </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="skill-filters" class="flex flex-wrap gap-2.5 mb-8">
+                <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 shadow-sm transition-all">
+                    All Expertise
+                </button>
+                <button data-filter="core" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slateCard text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                    Core &amp; UI
+                </button>
+                <button data-filter="architecture" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slateCard text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                    Architecture &amp; System Design
+                </button>
+                <button data-filter="security" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slateCard text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                    Performance &amp; Security
+                </button>
+                <button data-filter="data" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slateCard text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                    Networking &amp; Data
+                </button>
+                <button data-filter="ai" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slateCard text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                    Agentic AI &amp; DevOps
+                </button>
+            </div>
+
+            <!-- Skills Grid -->
+            <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1: Core & UI -->
+                <div data-category="core" class="skill-card p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Core &amp; UI</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Kotlin</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Java</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Android SDK</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Jetpack Compose</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Android TV</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Coroutines</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Kotlin Flows</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Paging 3</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">WorkManager</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">ExoPlayer</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Navigation</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Architecture & System Design -->
+                <div data-category="architecture" class="skill-card p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Architecture &amp; System Design</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Server-Driven UI (SDUI)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Multi-Module Architecture</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">MVI</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">MVVM</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Clean Architecture</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">SOLID Principles</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Dagger-Hilt</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Mobile System Design</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Data Structures &amp; Algorithms</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Performance & App Security -->
+                <div data-category="security" class="skill-card p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+                            <i data-lucide="shield" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Performance &amp; App Security</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20">Verimatrix Counterspy Ultra</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20">DRM &amp; Player Watermarking</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Perfetto</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Baseline Profiles</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Macrobenchmark</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Android Profiler</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">LeakCanary</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">ANRWatchDog</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">ProGuard / R8</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Networking & Data -->
+                <div data-category="data" class="skill-card p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Networking &amp; Data</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Retrofit</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">RESTful APIs</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">MQTT</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">RoomDB</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">DataStore</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Moshi Codegen</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Firebase Auth</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Firestore</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">FCM</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Remote Config</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Agentic AI & DevOps -->
+                <div data-category="ai" class="skill-card p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card transition-all md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Agentic AI Development, CI/CD &amp; Testing</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Cursor AI</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Claude Code</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Google Antigravity</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Jenkins</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">CI/CD Pipelines</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Git</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">GitHub</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">GitLab</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Google Play Console</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">JUnit 4</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">MockK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXPERIENCE TIMELINE -->
+        <section id="experience" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Career Trajectory</span>
+                <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Engineering Experience</h3>
+            </div>
+
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-10">
+
+                <!-- Role 1 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <!-- Timeline Node -->
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-obsidian"></span>
+
+                    <div class="p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card shadow-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-4 border-b border-slate-200/70 dark:border-slate-800/70">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white">Lead Android Engineer</h4>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Current</span>
+                                </div>
+                                <p class="mt-1 text-sm sm:text-base font-medium text-indigo-600 dark:text-indigo-400">
+                                    BigOhTech Pvt Ltd. (Client: Bharti Airtel) <span class="text-slate-400">•</span> <span class="text-slate-600 dark:text-slate-300">Gurgaon, India</span>
+                                </p>
+                            </div>
+                            <div class="text-left lg:text-right font-mono text-xs text-slate-500 dark:text-slate-400">
+                                <div class="font-semibold text-slate-700 dark:text-slate-300">Mar 2022 – Present</div>
+                                <div class="mt-0.5 text-emerald-600 dark:text-emerald-400">Client deployment at Airtel since 2023</div>
+                            </div>
+                        </div>
+
+                        <ul class="mt-5 space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Architected <strong class="text-slate-900 dark:text-white">Airtel Xstream Android TV Launcher</strong> for 2GB RAM STBs using Jetpack Compose, Server-Driven UI, and MVI—cutting cold boot time from <strong class="text-emerald-600 dark:text-emerald-400">60s to 46s</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Reduced Android TV catalog scrolling jank from <strong class="text-emerald-600 dark:text-emerald-400">20% to 2%</strong> using Baseline Profiles, Macrobenchmark, Perfetto, Moshi Codegen, and Paging 3.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Owned the <strong class="text-slate-900 dark:text-white">App Security pod end-to-end</strong>, integrating Verimatrix Counterspy Ultra and dynamic player watermarking for content protection.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Revamped <strong class="text-slate-900 dark:text-white">Wynk Music</strong> playlists and free-tier ad monetization via Server-Driven UI and multi-layer caching, maintaining <strong class="text-emerald-600 dark:text-emerald-400">99.9% crash-free sessions</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Led incremental Fragment-to-Compose and DataStore migrations, WorkManager EPG sync, offline ExoPlayer onboarding, and Agentic AI workflows (<strong class="text-slate-900 dark:text-white">Cursor AI, Claude Code, Antigravity</strong>).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Built <strong class="text-slate-900 dark:text-white">NeXT Rewards</strong> live fantasy gaming app from scratch with low-latency MQTT messaging, revamped <strong class="text-slate-900 dark:text-white">Wild Fork</strong> e-commerce flows, and mentored a 5+ engineer Agile pod.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-obsidian"></span>
+
+                    <div class="p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card shadow-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-4 border-b border-slate-200/70 dark:border-slate-800/70">
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Associate Software Engineer</h4>
+                                <p class="mt-1 text-sm sm:text-base font-medium text-indigo-600 dark:text-indigo-400">
+                                    ChicMic <span class="text-slate-400">•</span> <span class="text-slate-600 dark:text-slate-300">Mohali, India</span>
+                                </p>
+                            </div>
+                            <div class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">
+                                Jan 2020 – Mar 2022
+                            </div>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+                                <span>Delivered <strong class="text-slate-900 dark:text-white">6+ consumer Android applications</strong> in Kotlin from Figma specs, improving retention and crash stability.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. FEATURED PROJECTS SHOWCASE -->
+        <section id="projects" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Production Portfolio</span>
+                    <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Featured Projects</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Click <span class="font-semibold text-slate-800 dark:text-slate-200">Architecture Notes</span> for technical highlights or launch live store/showcase links.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+                <!-- Populated dynamically via JS for clean modal integration -->
+            </div>
+        </section>
+
+        <!-- 6. ACHIEVEMENTS & EDUCATION -->
+        <section id="achievements" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Achievements -->
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-amber-500 font-semibold">Honors</span>
+                    <h3 class="mt-1 text-2xl font-bold text-slate-900 dark:text-white mb-6">Achievements</h3>
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Winner, Hackathon 2.0 at Bharti Airtel</h4>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Recognized for high-impact engineering innovation within Airtel's digital product ecosystem.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">State-Level Winner, Space Olympiad</h4>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">First-place state distinction in analytical problem solving and space science.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Academic Foundation</span>
+                    <h3 class="mt-1 text-2xl font-bold text-slate-900 dark:text-white mb-6">Education</h3>
+                    <div class="p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 glass-card flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mb-2">2016 – 2020</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Bachelor of Technology (B.Tech)</h4>
+                            <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">Guru Nanak Dev University</p>
+                            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Amritsar, Punjab</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. CONTACT FOOTER -->
+    <footer id="contact" class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slateCard/60 glass-card">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+                <div class="max-w-xl">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Let's Connect</span>
+                    <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Building high-scale Android or TV experiences?</h3>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Reach out directly for Lead/Staff Android engineering roles, architecture discussions, or collaborations.
+                    </p>
+                </div>
+
+                <!-- One-Click Copy Actions -->
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="copyText('rafi141298@gmail.com', 'Email copied to clipboard!')" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-md transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Copy Email</span>
+                    </button>
+                    <button onclick="copyText('+91-7986356368', 'Phone number copied to clipboard!')" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-all">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Copy Phone</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                <div class="font-mono">
+                    © <span id="year"></span> Mohammad Rafi • Gurgaon, India
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="https://www.linkedin.com/in/mohammad-rafi-237080203" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/mdrafi786" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="mailto:rafi141298@gmail.com" class="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>rafi141298@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Architecture Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-xl rounded-2xl bg-white dark:bg-slateCard border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-500 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3"></div>
+            <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white"></h3>
+            <p id="modal-summary" class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="mt-5">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Key Technical Highlights</h4>
+                <ul id="modal-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+            </div>
+            <div id="modal-tags" class="mt-5 flex flex-wrap gap-2"></div>
+            <div class="mt-7 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Close
+                </button>
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-colors">
+                    <span>Open Live Project</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data
+        const projects = [
+            {
+                title: "Airtel Xstream / IPTV Launcher",
+                badge: "Android TV • Flagship STB",
+                tags: ["Jetpack Compose", "Server-Driven UI", "MVI", "Android TV"],
+                summary: "Next-generation Android TV launcher engineered specifically for constrained 2GB RAM Set-Top Boxes with dynamic Server-Driven UI layouts and DRM security.",
+                highlights: [
+                    "Reduced cold boot time by 23% (from 60s down to 46s) on 2GB RAM STBs.",
+                    "Cut catalog scrolling jank from 20% to 2% using Baseline Profiles, Macrobenchmark, and Paging 3.",
+                    "Integrated Verimatrix Counterspy Ultra & player watermarking for end-to-end content security."
+                ],
+                link: "https://www.notion.so/IPTV-Laucher-Showcase-2bf7d8a306dc8061b81dda821ac986c6?source=copy_link",
+                linkLabel: "View Showcase"
+            },
+            {
+                title: "Wynk Music",
+                badge: "Consumer Streaming • High Scale",
+                tags: ["Server-Driven UI", "Caching", "Ad Monetization", "Performance"],
+                summary: "High-scale music streaming experience featuring dynamic playlist revamps, free-tier ad monetization, and aggressive multi-layer caching.",
+                highlights: [
+                    "Delivered real-time playlist & UI updates via Server-Driven UI and Firebase Remote Config.",
+                    "Engineered multi-layer caching to accelerate content load times across varying network conditions.",
+                    "Maintained 99.9% crash-free sessions across production rollouts."
+                ],
+                link: "https://play.google.com/store/apps/details?id=com.bsbportal.music&pli=1",
+                linkLabel: "Google Play"
+            },
+            {
+                title: "NeXT Rewards",
+                badge: "Real-Time Gaming • MQTT",
+                tags: ["Real-Time MQTT", "Fantasy Gaming", "Analytics"],
+                summary: "Live fantasy gaming platform built from the ground up with low-latency device-to-device MQTT event streaming and engagement analytics.",
+                highlights: [
+                    "Architected the Android client from scratch with optimized MQTT messaging for instant live match updates.",
+                    "Integrated real-time user behavior analytics and responsive live leaderboards."
+                ],
+                link: "https://www.nextsportsgroup.com/next-rewards/next-rewards",
+                linkLabel: "Visit Project"
+            },
+            {
+                title: "Wild Fork",
+                badge: "E-Commerce • MVVM",
+                tags: ["MVVM", "E-Commerce Checkout", "Wishlist/Cart"],
+                summary: "Direct-to-consumer specialty food delivery platform featuring streamlined product discovery, persistent Wishlist, and optimized cart checkout flows.",
+                highlights: [
+                    "Refactored core browsing and checkout architecture using clean MVVM patterns.",
+                    "Built responsive Wishlist and Add-to-Cart state synchronization for smoother conversions."
+                ],
+                link: "https://play.google.com/store/apps/details?id=com.wildforkfoods",
+                linkLabel: "Google Play"
+            },
+            {
+                title: "BetterTogether: Weight Loss",
+                badge: "Health & FinTech • Payments",
+                tags: ["Stripe & Google Pay Billing", "App Stability"],
+                summary: "Social health and fitness application combining community challenges with frictionless subscription billing and high runtime stability.",
+                highlights: [
+                    "Optimized Stripe and Google Pay payment gateway flows for reliable subscription conversions.",
+                    "Improved overall app stability and reduced ANRs/crashes through proactive profiling."
+                ],
+                link: "https://play.google.com/store/apps/details?id=com.bettertogether.us&hl=en_IN",
+                linkLabel: "Google Play"
+            }
+        ];
+
+        // Render Projects Grid
+        const projectsGrid = document.getElementById('projects-grid');
+        projects.forEach((project, idx) => {
+            const card = document.createElement('div');
+            card.className = "flex flex-col justify-between p-6 rounded-2xl bg-white/80 dark:bg-slateCard/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 glass-card shadow-sm transition-all group";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-mono font-medium px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${project.badge}</span>
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}" class="p-2 rounded-lg text-slate-500 hover:text-emerald-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">${project.title}</h4>
+                    <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${project.summary}</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">${tag}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-3">
+                    <button onclick="openModal(${idx})" class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-500 inline-flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-500"></i>
+                        <span>Architecture Notes</span>
+                    </button>
+                    <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                        <span>${project.linkLabel}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            `;
+            projectsGrid.appendChild(card);
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('project-modal');
+        function openModal(index) {
+            const p = projects[index];
+            document.getElementById('modal-badge').textContent = p.badge;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-summary').textContent = p.summary;
+            document.getElementById('modal-highlights').innerHTML = p.highlights
+                .map(h => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">•</span><span>${h}</span></li>`)
+                .join('');
+            document.getElementById('modal-tags').innerHTML = p.tags
+                .map(t => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`)
+                .join('');
+            document.getElementById('modal-link').href = p.link;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // Tech Stack Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-500', 'text-slate-950', 'font-semibold');
+                    b.classList.add('bg-white', 'dark:bg-slateCard', 'text-slate-700', 'dark:text-slate-300', 'font-medium', 'border', 'border-slate-200', 'dark:border-slate-800');
+                });
+                btn.classList.remove('bg-white', 'dark:bg-slateCard', 'text-slate-700', 'dark:text-slate-300', 'font-medium', 'border', 'border-slate-200', 'dark:border-slate-800');
+                btn.classList.add('bg-emerald-500', 'text-slate-950', 'font-semibold');
+
+                skillCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Dark / Light Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Clipboard Copy Utility (using fallback textarea + execCommand for iframe compatibility)
+        let toastTimeout;
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyContactCard() {
+            const contactDetails = `Mohammad Rafi — Lead Android Engineer
+Location: Gurgaon, India
+Email: rafi141298@gmail.com
+Phone: +91-7986356368
+LinkedIn: https://www.linkedin.com/in/mohammad-rafi-237080203
+GitHub: https://github.com/mdrafi786`;
+            copyText(contactDetails, 'Full contact card copied to clipboard!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // Set Current Year & Initialize Lucide Icons
+        document.getElementById('year').textContent = new Date().getFullYear();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
